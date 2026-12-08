@@ -28,6 +28,14 @@ export function handleDay(tvText) {
     tvText = tvText.replaceAll("Петък,", "Петък");
     tvText = tvText.replaceAll("Събота,", "Събота");
 
+    tvText = tvText.replaceAll("втopник", "Вторник");
+    tvText = tvText.replaceAll("cpядa", "Сряда");
+    tvText = tvText.replaceAll("чeтвъpтък", "Четвъртък");
+    tvText = tvText.replaceAll("пeтък", "Петък");
+    tvText = tvText.replaceAll("cъбoтa", "Събота");
+    tvText = tvText.replaceAll("нeделя", "Неделя");
+    tvText = tvText.replaceAll("Неделя,", "Неделя");
+
     return tvText;
 }
 
