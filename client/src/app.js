@@ -70,7 +70,18 @@ document.getElementById("copyBtn").addEventListener("click", onCopy);
 
 function onCopy() {
     const copyText = document.getElementById("copyBtnText");
-    copyText.textContent = "✔️"
+
+    const outputArea = document.getElementById("outputArea");
+    outputArea.select();
+    navigator.clipboard.writeText(outputArea.value);
+
+    copyText.textContent = "🗸";
+    copyText.classList.add("copied");
+
+    setTimeout(() => {
+        copyText.textContent = "Copy";
+        copyText.classList.remove("copied");
+    }, 3000);
 };
 
 const baseURL = "http://localhost:5000";
@@ -2211,6 +2222,9 @@ function tvBookTemplate(element) {
                             </span>
                             <textarea name="output" id="outputArea" class="tvText tvText-output"
                                 placeholder="The converted text will appear here"></textarea>
+                                <div class="calcReset button copyBtn" id="copyBtn">
+                                    <span id="copyBtnText">Copy</span>
+                                </div>
                         </div>
                         <div class="calc-container">
                             <h2 id="calcCharsTvBook" class="calcChars">Characters count: 0</h2>
@@ -2538,6 +2552,7 @@ function tvBookView(event) {
         selectFileElementBook.addEventListener("change", () => addFileContent("inputBookArea", selectFileElementBook));
 
         customDatesSwitchElement.addEventListener("click", onSwitchCoustomDates);
+        document.getElementById("copyBtn").addEventListener("click", onCopy);
 
         isFirstRenderTvBookView = true;
     };
