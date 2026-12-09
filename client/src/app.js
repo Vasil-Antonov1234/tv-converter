@@ -66,6 +66,12 @@ getFileElement.addEventListener("click", (event) => {
     selectFileElement.click()
 });
 selectFileElement.addEventListener("change", () => addFileContent("inputArea", selectFileElement));
+document.getElementById("copyBtn").addEventListener("click", onCopy);
+
+function onCopy() {
+    const copyText = document.getElementById("copyBtnText");
+    copyText.textContent = "✔️"
+};
 
 const baseURL = "http://localhost:5000";
 
@@ -2337,6 +2343,9 @@ function paperTemplate(element) {
                                 </span>
                                 <textarea name="output" id="outputArea" class="tvText tvText-output"
                                 placeholder="The converted text will appear here"></textarea>
+                                <div class="calcReset button copyBtn" id="copyBtn">
+                                    <span id="copyBtnText">Copy</span>
+                                </div>
                             </div>
                                 <div class="calc-container">
                                     <h2 id="calcChars" class="calcChars">Characters count: 0</h2>
