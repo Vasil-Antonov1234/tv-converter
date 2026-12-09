@@ -336,6 +336,13 @@ a:hover {
     transition: all 0.8s ease;
 }
 
+.copyBtn {
+    width: fit-content;
+    font-family: cursive;
+    border: 1px solid;
+    cursor: pointer;
+}
+
 .mainBtn {
     font-family: "Titan One", sans-serif;
     font-size: 40px;
@@ -428,8 +435,6 @@ textarea {
     left: 36%;
 }
 
-
-
 .buttons {
     width: 74%;
     padding: 0px 45px;
@@ -437,7 +442,6 @@ textarea {
     display: flex;
     justify-content: space-between;
 }
-
 
 .reset {
     position: relative;
