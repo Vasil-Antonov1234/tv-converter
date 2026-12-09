@@ -237,6 +237,7 @@ a:hover {
 }
 
 .tvText-output-wrapper {
+    padding-top: 40px;
     width: 30%;
     position: relative;
 }
